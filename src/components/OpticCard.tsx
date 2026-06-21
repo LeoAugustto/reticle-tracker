@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, ChevronDown, ChevronUp, RotateCcw } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 import { opticIcons } from '../data/opticIcons';
 import type { ModeTab, Reticle } from '../types/reticle';
 import { MODE_LABELS, MODE_ORDER } from '../types/reticle';
@@ -18,7 +18,6 @@ type OpticCardProps = {
   onToggleExpanded: (opticName: string) => void;
   onReticleToggle: (reticle: Reticle, completed: boolean) => void;
   onMarkAll: (reticles: Reticle[]) => void;
-  onReset: (reticles: Reticle[]) => void;
 };
 
 export function OpticCard({
@@ -31,7 +30,6 @@ export function OpticCard({
   onToggleExpanded,
   onReticleToggle,
   onMarkAll,
-  onReset,
 }: OpticCardProps) {
   const stats = getProgressStats(reticles, progress);
   const iconSource = opticIcons[opticName];
@@ -62,32 +60,30 @@ export function OpticCard({
 
   return (
     <article className={expanded ? 'optic-card optic-card--expanded' : 'optic-card'}>
-      <div className="optic-card__header">
-        <div className="optic-card__identity">
-          <span className="optic-card__icon">
-            {iconSource && showIcon ? (
-              <img src={iconSource} alt={`${opticName} optic`} loading="lazy" onError={() => setShowIcon(false)} />
-            ) : null}
-          </span>
-          <div>
-            <span className="optic-card__status">{statusLabel}</span>
-            <h3>{opticName}</h3>
+      <div className="optic-card__click-zone" onClick={() => onToggleExpanded(opticName)}>
+        <div className="optic-card__header">
+          <div className="optic-card__identity">
+            <span className="optic-card__icon">
+              {iconSource && showIcon ? (
+                <img src={iconSource} alt={`${opticName} optic`} loading="lazy" onError={() => setShowIcon(false)} />
+              ) : null}
+            </span>
+            <div>
+              <span className="optic-card__status">{statusLabel}</span>
+              <h3>{opticName}</h3>
+            </div>
           </div>
         </div>
-        <button className="icon-text-button" type="button" onClick={() => onToggleExpanded(opticName)}>
-          {expanded ? <ChevronUp size={17} /> : <ChevronDown size={17} />}
-          {expanded ? 'Collapse' : 'Expand'}
-        </button>
-      </div>
 
-      <div className="optic-card__progress">
-        <div>
-          <strong>
-            {stats.completed} / {stats.total}
-          </strong>
-          <span>{stats.percentage}%</span>
+        <div className="optic-card__progress">
+          <div>
+            <strong>
+              {stats.completed} / {stats.total}
+            </strong>
+            <span>{stats.percentage}%</span>
+          </div>
+          <ProgressBar stats={stats} />
         </div>
-        <ProgressBar stats={stats} />
       </div>
 
       <div className="optic-card__actions">
@@ -95,17 +91,25 @@ export function OpticCard({
           <CheckCircle2 size={15} />
           Mark all
         </button>
-        <button className="small-button" type="button" onClick={() => onReset(reticles)}>
-          <RotateCcw size={15} />
-          Reset
-        </button>
       </div>
 
       {expanded ? (
         <div className="optic-card__reticles">
           {groupedReticles.map((group) => (
             <section className="reticle-group" key={group.mode}>
-              {activeMode === 'all' ? <h4>{MODE_LABELS[group.mode]}</h4> : null}
+              {activeMode === 'all' ? (
+                <div className="reticle-group__header">
+                  <h4>{MODE_LABELS[group.mode]}</h4>
+                  <button
+                    className="small-button small-button--mark"
+                    type="button"
+                    onClick={() => onMarkAll(group.reticles)}
+                  >
+                    <CheckCircle2 size={14} />
+                    Mark all
+                  </button>
+                </div>
+              ) : null}
               <div className="reticle-list">
                 {group.reticles.map((reticle, index) => (
                   <ReticleRow

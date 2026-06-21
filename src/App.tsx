@@ -255,7 +255,6 @@ export default function App() {
                         onToggleExpanded={toggleExpanded}
                         onReticleToggle={handleReticleToggle}
                         onMarkAll={(items) => setReticlesCompleted(items, true)}
-                        onReset={(items) => setReticlesCompleted(items, false)}
                       />
                     ))}
                   </div>

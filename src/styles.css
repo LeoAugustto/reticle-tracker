@@ -359,12 +359,13 @@ button {
 }
 
 .global-topbar__inner {
-  display: grid;
+  position: relative;
+  display: flex;
   width: 100%;
   min-height: 64px;
-  grid-template-columns: minmax(418px, max-content) minmax(260px, 420px) minmax(240px, 1fr);
-  gap: 24px;
   align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   margin: 0;
   padding: 0 24px 0 20px;
 }
@@ -410,7 +411,16 @@ button {
   position: relative;
   display: flex;
   align-items: center;
+  width: min(420px, 36vw);
   min-width: 0;
+}
+
+@media (min-width: 1081px) {
+  .global-search {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 }
 
 .global-search input {
@@ -437,6 +447,7 @@ button {
 }
 
 .global-topbar__actions {
+  margin-left: auto;
   justify-content: flex-end;
 }
 
@@ -484,8 +495,8 @@ button {
 
 .game-selector {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(142px, 1fr));
-  gap: 9px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
   max-width: 100%;
   overflow: visible;
   padding: 0 0 3px;
@@ -498,7 +509,8 @@ button {
   justify-content: center;
   width: 100%;
   min-width: 0;
-  min-height: 58px;
+  height: 70px;
+  min-height: 70px;
   overflow: hidden;
   border: 1px solid var(--cod-line);
   border-radius: 8px;
@@ -508,7 +520,6 @@ button {
 }
 
 .game-card--active {
-  grid-column: span 2;
   border-color: rgba(117, 192, 24, 0.72);
   color: var(--cod-white);
   box-shadow: inset 0 0 0 1px rgba(191, 217, 60, 0.16);
@@ -552,7 +563,7 @@ button {
 }
 
 .game-card--active strong {
-  font-size: 0.98rem;
+  font-size: 0.84rem;
 }
 
 .section-kicker {
@@ -623,13 +634,14 @@ button {
 }
 
 .mode-tabs {
-  display: flex;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
   max-width: 100%;
-  overflow-x: auto;
-  border-bottom: 1px solid var(--cod-line);
+  overflow: hidden;
   padding: 0;
-  margin-bottom: 18px;
+  margin: 2px 0 22px;
   scrollbar-width: none;
 }
 
@@ -638,21 +650,39 @@ button {
 }
 
 .mode-tabs__button {
-  flex: 0 0 auto;
-  min-height: 42px;
+  min-width: 0;
+  min-height: 48px;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.56);
   border-radius: 0;
-  padding: 0 0 12px;
-  color: var(--cod-muted);
+  padding: 0 10px 11px;
+  color: rgba(255, 255, 255, 0.72);
   background: transparent;
   cursor: pointer;
+  font-size: 0.92rem;
+  line-height: 1;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.mode-tabs__button span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mode-tabs__button:hover {
+  border-bottom-color: rgba(255, 255, 255, 0.78);
+  color: var(--cod-white);
 }
 
 .mode-tabs__button.is-active {
   border-bottom-color: var(--cod-green);
   color: var(--cod-green);
   background: transparent;
+  box-shadow: inset 0 -1px 0 var(--cod-green);
 }
 
 .main-tracker-layout {
@@ -969,6 +999,15 @@ button {
   padding: 12px;
 }
 
+.optic-card__click-zone {
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.optic-card__click-zone:hover .optic-card__status {
+  border-color: rgba(117, 192, 24, 0.5);
+}
+
 .optic-card--expanded {
   grid-column: 1 / -1;
 }
@@ -1097,12 +1136,26 @@ button {
   margin-top: 14px;
 }
 
-.reticle-group > h4 {
-  margin: 0 0 8px;
+.reticle-group__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.reticle-group__header h4 {
+  margin: 0;
   color: var(--cod-green);
   font-size: 0.74rem;
   font-weight: 900;
   text-transform: uppercase;
+}
+
+.reticle-group__header .small-button {
+  min-height: 28px;
+  padding: 0 8px;
+  font-size: 0.68rem;
 }
 
 .reticle-list {
@@ -1287,6 +1340,19 @@ button {
   font-weight: 800;
 }
 
+.footer-actions__badge {
+  min-height: 34px;
+  border-radius: 8px;
+  padding: 0;
+}
+
+.footer-actions__badge img {
+  display: block;
+  width: auto;
+  height: 34px;
+  object-fit: contain;
+}
+
 .footer-socials__icon {
   width: 34px;
   min-height: 34px;
@@ -1373,19 +1439,14 @@ button {
 }
 
 @media (max-width: 1360px) {
-  .global-topbar__inner {
-    grid-template-columns: minmax(204px, max-content) minmax(240px, 380px) minmax(220px, 1fr);
-    gap: 18px;
-  }
-
   .global-topbar__platforms span:nth-child(n + 3) {
     display: none;
   }
 }
 
 @media (max-width: 1180px) {
-  .global-topbar__inner {
-    grid-template-columns: minmax(0, 1fr) minmax(220px, 360px) auto;
+  .global-search {
+    width: min(380px, 38vw);
   }
 
   .main-tracker-layout {
@@ -1399,6 +1460,7 @@ button {
 
 @media (max-width: 1080px) {
   .global-topbar__inner {
+    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "search actions"
@@ -1444,6 +1506,10 @@ button {
 }
 
 @media (max-width: 840px) {
+  .game-selector {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .global-topbar__platforms {
     display: none;
   }
@@ -1504,11 +1570,8 @@ button {
   }
 
   .game-card {
-    min-height: 58px;
-  }
-
-  .game-card--active {
-    grid-column: span 2;
+    height: 64px;
+    min-height: 64px;
   }
 
   .game-card strong {
@@ -1516,7 +1579,17 @@ button {
   }
 
   .game-card--active strong {
-    font-size: 0.98rem;
+    font-size: 0.82rem;
+  }
+
+  .mode-tabs {
+    gap: 2px;
+  }
+
+  .mode-tabs__button {
+    min-height: 42px;
+    padding: 0 3px 9px;
+    font-size: 0.72rem;
   }
 
   .segmented {
@@ -1524,7 +1597,7 @@ button {
   }
 
   .optic-card__header {
-    flex-direction: column;
+    align-items: flex-start;
   }
 
   .optic-card__identity {
@@ -1539,10 +1612,6 @@ button {
   .optic-card__icon img {
     width: 50px;
     height: 50px;
-  }
-
-  .icon-text-button {
-    width: 100%;
   }
 
   .reticle-row {
@@ -1579,7 +1648,7 @@ button {
     grid-template-columns: 1fr;
   }
 
-  .game-card--active {
-    grid-column: span 1;
+  .mode-tabs__button {
+    font-size: 0.66rem;
   }
 }

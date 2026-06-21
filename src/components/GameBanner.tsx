@@ -5,13 +5,18 @@ const games = [
     active: true,
   },
   {
-    label: 'Warzone',
+    label: 'WARZONE',
     background: 'https://assets.codmunity.gg/optimized/Warzone-Background.webp',
     active: false,
   },
   {
-    label: 'Black Ops 6',
+    label: 'BO6',
     background: 'https://assets.codmunity.gg/optimized/Black-Ops-6-Background.webp',
+    active: false,
+  },
+  {
+    label: 'MW19',
+    background: 'https://assets.codmunity.gg/optimized/mw19-Background-150070.webp',
     active: false,
   },
   {
@@ -22,11 +27,6 @@ const games = [
   {
     label: 'MW2',
     background: 'https://assets.codmunity.gg/optimized/MW2-Background.webp',
-    active: false,
-  },
-  {
-    label: 'MW19',
-    background: 'https://assets.codmunity.gg/optimized/mw19-Background-150070.webp',
     active: false,
   },
 ];
