@@ -1,6 +1,6 @@
 # CODMunity BO7 Reticle Tracker MVP
 
-This project is a front-end MVP/prototype for a CODMunity BO7 Reticle Tracker. It is inspired by CODMunity tracker pages, but it does not use official CODMunity assets, copied site code, a backend, authentication, routing, or database storage.
+This project is a front-end MVP/prototype for a CODMunity BO7 Reticle Tracker. It is inspired by CODMunity tracker pages and uses public CODMunity-hosted visual assets for prototyping purposes only. It does not use copied site code, a backend, authentication, routing, or database storage.
 
 The app reads BO7 reticle challenge data from `data/raw/MASTER_BO7.xlsx`, imports the `BO7 Reticles` sheet into `src/data/reticles.json`, and saves user progress locally in the browser.
 
